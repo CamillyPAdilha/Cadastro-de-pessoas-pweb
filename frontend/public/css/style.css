@@ -1,0 +1,915 @@
+/* ==========================================================================
+   Tokens
+   Cores em variáveis: o modo escuro só redefine os valores, nenhum seletor muda.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --cor-fundo: #f2f5fa;
+  --cor-superficie: #ffffff;
+  --cor-superficie-suave: #f6f8fc;
+  --cor-texto: #17212b;
+  --cor-texto-suave: #4d5b69;
+  --cor-placeholder: #6b7886;
+  --cor-borda: #d8dee7;
+  --cor-borda-forte: #b9c3d0;
+
+  --cor-topo: #0f3f80;
+  --cor-primaria: #1a5fb4;
+  --cor-primaria-escura: #144d94;
+  --cor-primaria-suave: #e8f0fe;
+  --cor-sobre-primaria: #ffffff;
+  --cor-foco: #1a5fb4;
+
+  --cor-perigo: #b3261e;
+  --cor-perigo-escura: #8f1d17;
+  --cor-perigo-suave: #fdecea;
+  --cor-sobre-perigo: #ffffff;
+
+  --cor-aviso: #b45309;
+  --cor-aviso-borda: #d97706;
+  --cor-aviso-suave: #fff3d9;
+
+  --cor-sucesso: #1e7a3c;
+  --cor-erro: #b3261e;
+  --cor-info: #1a5fb4;
+
+  --raio: 10px;
+  --raio-grande: 14px;
+  --largura: 68rem;
+
+  --sombra: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.05);
+  --sombra-elevada: 0 4px 12px rgba(15, 23, 42, 0.12), 0 16px 40px rgba(15, 23, 42, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #0b1522;
+    --cor-superficie: #142031;
+    --cor-superficie-suave: #192739;
+    --cor-texto: #e6ebf2;
+    --cor-texto-suave: #9fadbd;
+    --cor-placeholder: #7d8b9c;
+    --cor-borda: #263548;
+    --cor-borda-forte: #3a4b62;
+
+    --cor-topo: #10284c;
+    --cor-primaria: #7db2ff;
+    --cor-primaria-escura: #a3c8ff;
+    --cor-primaria-suave: #1b2e4b;
+    --cor-sobre-primaria: #0a1a33;
+    --cor-foco: #8ab9ff;
+
+    --cor-perigo: #ff8f86;
+    --cor-perigo-escura: #ffb0a9;
+    --cor-perigo-suave: #3b1f21;
+    --cor-sobre-perigo: #3b0a07;
+
+    --cor-aviso: #f6c36b;
+    --cor-aviso-borda: #f59e0b;
+    --cor-aviso-suave: #35290f;
+
+    --cor-sucesso: #6fd18f;
+    --cor-erro: #ff8f86;
+    --cor-info: #7db2ff;
+
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+    --sombra-elevada: 0 4px 12px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icone {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icone--grande {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ==========================================================================
+   Topo e estrutura da página
+   O conteúdo do topo usa a mesma largura dos cartões para alinhar com eles.
+   ========================================================================== */
+
+.topo {
+  background: var(--cor-topo);
+  color: #ffffff;
+  padding: 2rem 0 4.5rem;
+}
+
+.topo__conteudo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.topo__marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--raio-grande);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.topo h1 {
+  margin: 0 0 0.15rem;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.topo p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* minmax(0, 1fr): sem isso a coluna cresce até a largura mínima da tabela
+   e a página inteira passa a rolar para o lado no celular. */
+.conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: var(--largura);
+  margin: -2.75rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+.cartao {
+  padding: 1.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.cartao--edicao {
+  border-top: 4px solid var(--cor-aviso-borda);
+  padding-top: calc(1.5rem - 3px);
+}
+
+.cartao__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cartao__cabecalho h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+}
+
+.cartao__ajuda {
+  margin: 0.15rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.selo {
+  flex: none;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.selo:empty {
+  display: none;
+}
+
+.selo--aviso {
+  background: var(--cor-aviso-suave);
+  color: var(--cor-aviso);
+}
+
+/* ==========================================================================
+   Formulário
+   ========================================================================== */
+
+.grade {
+  display: grid;
+  gap: 1rem 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 62rem) {
+  .grade {
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo input::placeholder {
+  color: var(--cor-placeholder);
+}
+
+.campo input:hover {
+  border-color: var(--cor-texto-suave);
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-primaria) 28%, transparent);
+}
+
+.campo input.campo-invalido {
+  border-color: var(--cor-perigo);
+  box-shadow: 0 0 0 1px var(--cor-perigo);
+}
+
+.erro-campo {
+  margin: 0;
+  color: var(--cor-perigo);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.botao-primario,
+.botao-secundario,
+.botao-perigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.65rem;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.botao-primario {
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+}
+
+.botao-primario:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botao-primario:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+/* Indicador de envio: aria-busy já é ligado pelo JS durante a requisição. */
+.botao-primario[aria-busy="true"]::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+.botao-secundario {
+  border-color: var(--cor-borda-forte);
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.botao-secundario:hover {
+  background: var(--cor-superficie-suave);
+  border-color: var(--cor-texto-suave);
+}
+
+.botao-perigo {
+  background: var(--cor-perigo);
+  color: var(--cor-sobre-perigo);
+}
+
+.botao-perigo:hover {
+  background: var(--cor-perigo-escura);
+}
+
+.botao-com-icone {
+  padding-inline: 1.1rem;
+}
+
+/* ==========================================================================
+   Tabela
+   ========================================================================== */
+
+.tabela-rolagem {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+thead th {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--cor-borda-forte);
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: var(--cor-superficie-suave);
+}
+
+.dado-numerico {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Linha que está sendo editada no formulário. */
+tbody tr.linha-em-edicao,
+tbody tr.linha-em-edicao:hover {
+  background: var(--cor-aviso-suave);
+}
+
+tbody tr.linha-em-edicao td:first-child {
+  box-shadow: inset 3px 0 0 var(--cor-aviso-borda);
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pessoa__nome {
+  font-weight: 600;
+}
+
+/* O matiz vem do JS (--matiz); o resto da cor é decidido aqui, por tema. */
+.avatar {
+  --matiz: 212;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: hsl(var(--matiz) 70% 90%);
+  color: hsl(var(--matiz) 60% 24%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .avatar {
+    background: hsl(var(--matiz) 38% 24%);
+    color: hsl(var(--matiz) 85% 88%);
+  }
+}
+
+.grupo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Na tabela larga a coluna de ações ocupa só o que os botões precisam
+   (width: 1% encolhe a coluna ao conteúdo), sem empilhar um sobre o outro. */
+.celula-acoes {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.celula-acoes .grupo-acoes {
+  flex-wrap: nowrap;
+}
+
+.botao-acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.2rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cor-primaria);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.botao-acao:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+}
+
+.botao-acao--perigo {
+  color: var(--cor-perigo);
+}
+
+.botao-acao--perigo:hover {
+  border-color: var(--cor-perigo);
+  background: var(--cor-perigo-suave);
+}
+
+/* Carregamento: linhas "esqueleto" no lugar do texto solto. */
+.esqueleto {
+  display: block;
+  width: 100%;
+  height: 0.85rem;
+  max-width: 14rem;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--cor-borda) 25%,
+    var(--cor-superficie-suave) 50%,
+    var(--cor-borda) 75%
+  );
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+
+.esqueleto--avatar {
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  max-width: none;
+  border-radius: 50%;
+}
+
+.esqueleto--acao {
+  width: 7rem;
+}
+
+/* ==========================================================================
+   Estados vazio e de erro
+   ========================================================================== */
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.25rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.estado__icone {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria);
+}
+
+.estado h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.estado p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.estado .botao-secundario {
+  margin-top: 1.1rem;
+}
+
+.estado--erro .estado__icone {
+  background: var(--cor-perigo-suave);
+  color: var(--cor-perigo);
+}
+
+/* ==========================================================================
+   Avisos (toast) e diálogo de confirmação
+   ========================================================================== */
+
+.avisos {
+  position: fixed;
+  z-index: 30;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+  width: min(26rem, calc(100% - 2rem));
+  pointer-events: none;
+}
+
+.mensagem {
+  --cor-destaque: var(--cor-info);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.8rem 0.6rem 0.8rem 0.9rem;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-elevada);
+  pointer-events: auto;
+  animation: entrar-aviso 0.22s ease-out;
+}
+
+.mensagem--sucesso {
+  --cor-destaque: var(--cor-sucesso);
+}
+
+.mensagem--erro {
+  --cor-destaque: var(--cor-erro);
+}
+
+.mensagem--info {
+  --cor-destaque: var(--cor-info);
+}
+
+.mensagem__icone {
+  display: grid;
+  margin-top: 0.1rem;
+  color: var(--cor-destaque);
+}
+
+.mensagem__texto {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.mensagem__fechar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cor-texto-suave);
+}
+
+.mensagem__fechar:hover {
+  background: var(--cor-superficie-suave);
+  color: var(--cor-texto);
+}
+
+.dialogo {
+  width: min(26rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  box-shadow: var(--sombra-elevada);
+}
+
+.dialogo::backdrop {
+  background: rgba(8, 16, 28, 0.6);
+}
+
+.dialogo[open] {
+  animation: entrar-dialogo 0.18s ease-out;
+}
+
+.dialogo__corpo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.dialogo__icone {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--cor-perigo-suave);
+  color: var(--cor-perigo);
+}
+
+.dialogo__texto h2 {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.dialogo__texto p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.dialogo__texto .dialogo__destaque {
+  margin-bottom: 0.15rem;
+  color: var(--cor-texto);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dialogo__acoes {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+
+.rodape {
+  padding: 0 1.5rem 2.5rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Animações
+   ========================================================================== */
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes brilho {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes entrar-aviso {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes entrar-dialogo {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Celular: a tabela vira uma lista de cartões, um por pessoa.
+   O rótulo de cada dado vem do atributo data-label da célula.
+   ========================================================================== */
+
+@media (max-width: 45rem) {
+  .topo {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .topo__conteudo,
+  .conteudo {
+    padding: 0 1rem;
+  }
+
+  .conteudo {
+    margin-top: -2.25rem;
+    gap: 1.1rem;
+  }
+
+  .cartao {
+    padding: 1.15rem;
+  }
+
+  .cartao--edicao {
+    padding-top: calc(1.15rem - 3px);
+  }
+
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acoes-formulario > button {
+    flex: 1 1 auto;
+  }
+
+  .avisos {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+
+  .tabela-rolagem {
+    overflow: visible;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  /* Cabeçalho some da vista, mas segue disponível para leitores de tela. */
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  tbody tr {
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  tbody td {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  tbody td.celula-nome,
+  tbody td.celula-acoes {
+    display: block;
+  }
+
+  tbody td.celula-nome {
+    padding-bottom: 0.5rem;
+  }
+
+  tbody td.celula-nome::before,
+  tbody td.celula-acoes::before {
+    content: none;
+  }
+
+  tbody td.celula-acoes {
+    width: auto;
+    padding-top: 0.7rem;
+    white-space: normal;
+  }
+
+  tbody tr.linha-em-edicao td:first-child {
+    box-shadow: none;
+  }
+
+  tbody tr.linha-em-edicao {
+    box-shadow: inset 3px 0 0 var(--cor-aviso-borda);
+    padding-left: 0.85rem;
+  }
+
+  .grupo-acoes .botao-acao {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 2.6rem;
+  }
+
+  .dialogo__corpo {
+    padding: 1.25rem;
+  }
+
+  .dialogo__acoes > button {
+    flex: 1 1 0;
+  }
+}
